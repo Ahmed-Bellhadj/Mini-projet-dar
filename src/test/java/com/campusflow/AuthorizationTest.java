@@ -1,0 +1,2 @@
+package com.campusflow; import com.campusflow.model.*;import com.campusflow.security.*;import org.junit.jupiter.api.*;import static org.junit.jupiter.api.Assertions.*;
+class AuthorizationTest {@Test void rolePolicyIsServerSide(){assertTrue(AuthorizationService.allows(UserRole.STAFF,"UPDATE_STATUS"));assertFalse(AuthorizationService.allows(UserRole.STUDENT,"ASSIGN"));assertThrows(SecurityException.class,()->AuthorizationService.require(UserRole.STUDENT,"CREATE_USER"));}}

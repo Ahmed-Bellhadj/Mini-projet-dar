@@ -1,0 +1,1 @@
+package com.campusflow.network; import java.util.*; public record Response(boolean success,String message,Object data) { public static Response ok(Object d){return new Response(true,"OK",d);} public static Response error(String m){return new Response(false,m,null);} }

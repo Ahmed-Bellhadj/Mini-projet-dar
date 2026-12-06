@@ -1,0 +1,2 @@
+package com.campusflow.security; import com.campusflow.model.*; import java.util.*;
+public final class AuthorizationService { private AuthorizationService(){} public static boolean allows(UserRole r,String action){return switch(action){case "CREATE_INCIDENT","LIST_INCIDENTS","ADD_COMMENT"->true;case "CLAIM","UPDATE_STATUS"->r==UserRole.STAFF||r==UserRole.ADMIN;case "ASSIGN","CREATE_USER","LIST_USERS"->r==UserRole.ADMIN;default->false;};} public static void require(UserRole r,String a){if(!allows(r,a))throw new SecurityException("Role "+r+" is not authorized for "+a);}}

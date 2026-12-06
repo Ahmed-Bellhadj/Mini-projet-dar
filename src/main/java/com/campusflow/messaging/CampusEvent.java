@@ -1,0 +1,1 @@
+package com.campusflow.messaging; import java.time.*; import java.util.*; public record CampusEvent(UUID eventId,EventType type,Instant timestamp,long entityId,String message,Map<String,Object> details){public static CampusEvent of(EventType t,long id,String m){return new CampusEvent(UUID.randomUUID(),t,Instant.now(),id,m,Map.of());}}
